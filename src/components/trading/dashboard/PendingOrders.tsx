@@ -2,6 +2,7 @@ import { Order } from '@/types/trading';
 import { Clock, AlertCircle, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { formatQuantity, formatPrice } from '@/lib/format';
 
 interface PendingOrdersProps {
   orders: Order[];
@@ -13,17 +14,17 @@ export const PendingOrders = ({ orders, onCancelOrder }: PendingOrdersProps) => 
 
   return (
     <div className="glass-card rounded-2xl overflow-hidden h-full flex flex-col">
-      <div className="p-3 border-b border-border/40 flex items-center justify-between">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="card-header-row">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div className={cn(
-            "p-1.5 rounded-lg shrink-0",
-            pendingOrders.length > 0 ? "bg-warning/20" : "bg-muted/50"
+            "card-icon-tile",
+            pendingOrders.length > 0 ? "bg-warning/15 text-warning" : "bg-muted/50 text-muted-foreground"
           )}>
-            <Clock className={cn("h-3.5 w-3.5", pendingOrders.length > 0 ? "text-warning" : "text-muted-foreground")} />
+            <Clock className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-xs text-foreground">Pending Orders</h3>
-            <p className="text-[10px] text-muted-foreground">{pendingOrders.length} active</p>
+            <h3 className="card-title">Pending Orders</h3>
+            <p className="card-subtitle">{pendingOrders.length} active</p>
           </div>
         </div>
       </div>
@@ -51,7 +52,7 @@ export const PendingOrders = ({ orders, onCancelOrder }: PendingOrdersProps) => 
                   <div className="min-w-0">
                     <p className="font-semibold text-xs text-foreground truncate">{order.symbol}</p>
                     <p className="text-[10px] text-muted-foreground truncate">
-                      {order.qty} shares @ {order.type === 'limit' ? `$${order.limitPrice}` : 'Mkt'}
+                      {formatQuantity(order.qty)} shares @ {order.type === 'limit' ? formatPrice(order.limitPrice) : 'Mkt'}
                     </p>
                   </div>
                 </div>

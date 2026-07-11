@@ -7,6 +7,12 @@ import featureData from '@/assets/feature-data.jpg';
 import featureOptions from '@/assets/feature-options.jpg';
 import featureFloor from '@/assets/feature-floor.jpg';
 
+const accentTile: Record<string, string> = {
+  primary: 'bg-primary/20 border-primary/30 text-primary',
+  success: 'bg-success/20 border-success/30 text-success',
+  warning: 'bg-warning/20 border-warning/30 text-warning',
+};
+
 const Landing = () => {
   const navigate = useNavigate();
 
@@ -181,8 +187,8 @@ const Landing = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
                   <div className="absolute bottom-4 left-5">
-                    <div className={`w-10 h-10 rounded-lg bg-${f.accent}/20 backdrop-blur-sm border border-${f.accent}/30 flex items-center justify-center`}>
-                      <f.icon className={`h-5 w-5 text-${f.accent}`} />
+                    <div className={`w-10 h-10 rounded-lg backdrop-blur-sm border flex items-center justify-center ${accentTile[f.accent]}`}>
+                      <f.icon className="h-5 w-5" />
                     </div>
                   </div>
                 </div>

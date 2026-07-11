@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Portfolio } from '@/types/trading';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
+import { formatCurrency, formatSignedPercent, formatSignedCurrency, formatCompactCurrency, changeColorClass } from '@/lib/format';
 
 interface PortfolioValueChartProps {
   portfolio: Portfolio;
@@ -102,17 +103,17 @@ export const PortfolioValueChart = ({ portfolio }: PortfolioValueChartProps) => 
       {/* Header */}
       <div className="p-3 sm:p-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] text-muted-foreground mb-0.5">Portfolio Value</p>
+          <p className="section-label mb-1">Portfolio Value</p>
           <p className="text-xl sm:text-2xl font-bold font-mono text-foreground truncate">
-            ${portfolio.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatCurrency(portfolio.equity)}
           </p>
         </div>
         <div className={cn(
           "flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold shrink-0",
-          isPositive ? "bg-success/20 text-success" : "bg-destructive/20 text-destructive"
+          isPositive ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive"
         )}>
           {isPositive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-          {isPositive ? '+' : ''}{periodChange.percent.toFixed(2)}%
+          {formatSignedPercent(periodChange.percent)}
         </div>
       </div>
 
@@ -178,7 +179,7 @@ export const PortfolioValueChart = ({ portfolio }: PortfolioValueChartProps) => 
                       <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-lg">
                         <p className="text-[10px] text-muted-foreground">{payload[0].payload.date}</p>
                         <p className="font-mono text-sm font-semibold text-foreground">
-                          ${Number(payload[0].value).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                          {formatCurrency(Number(payload[0].value))}
                         </p>
                       </div>
                     );
@@ -201,24 +202,21 @@ export const PortfolioValueChart = ({ portfolio }: PortfolioValueChartProps) => 
       {/* Quick stats */}
       <div className="grid grid-cols-3 gap-2 p-3 border-t border-border/30">
         <div className="text-center min-w-0">
-          <p className="text-[10px] text-muted-foreground mb-0.5">Period P&L</p>
-          <p className={cn(
-            "text-xs font-semibold font-mono truncate",
-            periodChange.value >= 0 ? "text-success" : "text-destructive"
-          )}>
-            {periodChange.value >= 0 ? '+' : ''}${periodChange.value.toFixed(2)}
+          <p className="section-label mb-1">Period P&L</p>
+          <p className={cn("text-xs font-semibold font-mono truncate", changeColorClass(periodChange.value))}>
+            {formatSignedCurrency(periodChange.value)}
           </p>
         </div>
         <div className="text-center min-w-0">
-          <p className="text-[10px] text-muted-foreground mb-0.5">Cash</p>
+          <p className="section-label mb-1">Cash</p>
           <p className="text-xs font-semibold font-mono text-foreground truncate">
-            ${(portfolio.cash / 1000).toFixed(1)}k
+            {formatCompactCurrency(portfolio.cash)}
           </p>
         </div>
         <div className="text-center min-w-0">
-          <p className="text-[10px] text-muted-foreground mb-0.5">Buying Power</p>
+          <p className="section-label mb-1">Buying Power</p>
           <p className="text-xs font-semibold font-mono text-foreground truncate">
-            ${(portfolio.buyingPower / 1000).toFixed(1)}k
+            {formatCompactCurrency(portfolio.buyingPower)}
           </p>
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
   FileText
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { formatCurrency, formatSignedCurrency, formatPrice, formatQuantity, changeColorClass } from '@/lib/format';
 import { format, parseISO } from 'date-fns';
 import { useState } from 'react';
 import {
@@ -254,7 +255,7 @@ export const AccountHistory = ({ activities, isLoading, onRefresh }: AccountHist
                         <div className="text-xs text-muted-foreground mt-0.5 space-x-2">
                           {isFill && activity.qty && activity.price ? (
                             <>
-                              <span>{activity.qty} {parseFloat(activity.qty) === 1 ? 'share' : 'shares'} @ ${parseFloat(activity.price).toFixed(2)}</span>
+                              <span>{formatQuantity(parseFloat(activity.qty))} {parseFloat(activity.qty) === 1 ? 'share' : 'shares'} @ {formatPrice(parseFloat(activity.price))}</span>
                               {activity.order_status && activity.order_status !== 'filled' && (
                                 <span className="text-warning">({activity.order_status})</span>
                               )}
@@ -283,16 +284,15 @@ export const AccountHistory = ({ activities, isLoading, onRefresh }: AccountHist
                       <div className="text-right flex-shrink-0">
                         {fillTotal !== null && (
                           <p className="font-mono font-semibold text-sm text-foreground">
-                            ${fillTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {formatCurrency(fillTotal)}
                           </p>
                         )}
                         {activity.net_amount && (
                           <p className={cn(
                             "font-mono text-xs font-medium",
-                            parseFloat(activity.net_amount) > 0 ? "text-success" : parseFloat(activity.net_amount) < 0 ? "text-destructive" : "text-muted-foreground"
+                            changeColorClass(parseFloat(activity.net_amount))
                           )}>
-                            {parseFloat(activity.net_amount) > 0 ? '+' : ''}
-                            ${Math.abs(parseFloat(activity.net_amount)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {formatSignedCurrency(parseFloat(activity.net_amount))}
                           </p>
                         )}
                         {!fillTotal && !activity.net_amount && (

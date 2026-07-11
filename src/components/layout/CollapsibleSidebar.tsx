@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Portfolio } from '@/types/trading';
+import { formatCurrency, formatSignedPercent, changeColorClass } from '@/lib/format';
 import {
   Tooltip,
   TooltipContent,
@@ -62,7 +63,7 @@ export const CollapsibleSidebar = ({
           isCollapsed ? "h-10 w-10 justify-center mx-auto" : "px-3 py-2",
           isActive
             ? "bg-primary/15 text-primary"
-            : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 hover:scale-[1.03]"
+            : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
         )}
       >
         {isActive && (
@@ -139,26 +140,26 @@ export const CollapsibleSidebar = ({
                 "w-10 h-10 mx-auto rounded-xl flex items-center justify-center text-[10px] font-bold font-mono cursor-default",
                 dailyPL >= 0 ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive"
               )}>
-                {dailyPL >= 0 ? '+' : ''}{dailyPLPercent.toFixed(1)}%
+                {formatSignedPercent(dailyPLPercent, { decimals: 1 })}
               </div>
             </TooltipTrigger>
             <TooltipContent side="right" sideOffset={8}>
-              <p className="font-mono font-semibold">${portfolio.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+              <p className="font-mono font-semibold">{formatCurrency(portfolio.equity)}</p>
               <p className="text-[10px] text-muted-foreground">Account Value</p>
             </TooltipContent>
           </Tooltip>
         ) : (
           <div className="rounded-xl bg-secondary/40 p-2.5 space-y-0.5">
-            <p className="text-[9px] text-muted-foreground font-medium">Account Value</p>
+            <p className="section-label">Account Value</p>
             <p className="font-mono text-xs font-bold text-foreground">
-              ${portfolio.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {formatCurrency(portfolio.equity)}
             </p>
             <div className={cn(
               "inline-flex items-center gap-1 text-[10px] font-semibold",
-              dailyPL >= 0 ? "text-success" : "text-destructive"
+              changeColorClass(dailyPL)
             )}>
               {dailyPL >= 0 ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-              {dailyPL >= 0 ? '+' : ''}{dailyPLPercent.toFixed(2)}% today
+              {formatSignedPercent(dailyPLPercent)} today
             </div>
           </div>
         )}
