@@ -24,7 +24,7 @@
     --secondary-foreground: 210 40% 98%;
 
     --muted: 230 15% 22%;
-    --muted-foreground: 215 20% 55%;
+    --muted-foreground: 216 16% 62%;
 
     --accent: 262 60% 55%;
     --accent-foreground: 210 40% 98%;
@@ -86,11 +86,35 @@
 
 @layer components {
   .glass-card {
-    @apply bg-card/90 backdrop-blur-xl border border-border/50 shadow-2xl;
+    @apply bg-card/80 backdrop-blur-xl border border-border/60;
+    box-shadow: 0 1px 2px hsl(230 40% 3% / 0.4), 0 12px 28px -12px hsl(230 40% 3% / 0.55);
   }
 
   .glass-card-elevated {
-    @apply bg-card backdrop-blur-2xl border border-border/40 shadow-[0_8px_32px_rgba(139,92,246,0.08)];
+    @apply bg-card backdrop-blur-2xl border border-border/50;
+    box-shadow: 0 1px 2px hsl(230 40% 3% / 0.4), 0 18px 40px -16px hsl(230 40% 3% / 0.6);
+  }
+
+  /* Consistent card header: icon tile + title + subtitle (+ optional action) */
+  .card-header-row {
+    @apply flex items-center justify-between gap-2 px-4 py-3 border-b border-border/50;
+  }
+
+  .card-icon-tile {
+    @apply flex items-center justify-center h-8 w-8 rounded-lg bg-primary/15 text-primary shrink-0;
+  }
+
+  .card-title {
+    @apply text-sm font-semibold text-foreground leading-tight truncate;
+  }
+
+  .card-subtitle {
+    @apply text-xs text-muted-foreground leading-tight truncate;
+  }
+
+  /* Uppercase eyebrow/section label */
+  .section-label {
+    @apply text-[10px] font-medium uppercase tracking-wider text-muted-foreground;
   }
 
   .price-positive {

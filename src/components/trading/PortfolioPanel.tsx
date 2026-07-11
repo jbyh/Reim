@@ -12,6 +12,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { formatCurrency, formatSignedCurrency, formatSignedPercent, formatPercent, formatPrice, formatQuantity, changeColorClass } from '@/lib/format';
 
 interface PortfolioPanelProps {
   portfolio: Portfolio;
@@ -36,7 +37,7 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
               <span className="text-sm text-white/70">Total Equity</span>
             </div>
             <p className="font-mono text-3xl md:text-4xl font-bold text-white mb-3">
-              ${portfolio.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {formatCurrency(portfolio.equity)}
             </p>
             <div className="flex flex-wrap gap-3">
               <div className={cn(
@@ -49,7 +50,7 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
                   <ArrowDownRight className="h-4 w-4" />
                 )}
                 <span>
-                  {portfolio.dayPL >= 0 ? '+' : ''}${portfolio.dayPL.toFixed(2)} today
+                  {formatSignedCurrency(portfolio.dayPL)} today
                 </span>
               </div>
               <div className={cn(
@@ -57,7 +58,7 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
                 portfolio.totalPL >= 0 ? 'bg-success/20 text-success' : 'bg-destructive/20 text-destructive'
               )}>
                 <span>
-                  {portfolio.totalPL >= 0 ? '+' : ''}{portfolio.totalPLPercent.toFixed(2)}% total
+                  {formatSignedPercent(portfolio.totalPLPercent)} total
                 </span>
               </div>
             </div>
@@ -70,10 +71,10 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-2">
                 <DollarSign className="h-4 w-4 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">Cash</span>
+                <span className="section-label">Cash</span>
               </div>
               <p className="font-mono text-xl font-bold text-foreground">
-                ${portfolio.cash.toLocaleString()}
+                {formatCurrency(portfolio.cash)}
               </p>
             </div>
           </div>
@@ -82,10 +83,10 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">Buying Power</span>
+                <span className="section-label">Buying Power</span>
               </div>
               <p className="font-mono text-xl font-bold text-foreground">
-                ${portfolio.buyingPower.toLocaleString()}
+                {formatCurrency(portfolio.buyingPower)}
               </p>
             </div>
           </div>
@@ -94,7 +95,7 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-2">
                 <BarChart3 className="h-4 w-4 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">Positions</span>
+                <span className="section-label">Positions</span>
               </div>
               <p className="font-mono text-xl font-bold text-foreground">
                 {positions.length}
@@ -106,10 +107,10 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-2">
                 <PieChart className="h-4 w-4 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">Allocated</span>
+                <span className="section-label">Allocated</span>
               </div>
               <p className="font-mono text-xl font-bold text-foreground">
-                {allocationPercent.toFixed(1)}%
+                {formatPercent(allocationPercent, { decimals: 1 })}
               </p>
             </div>
           </div>
@@ -117,14 +118,14 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
 
         {/* Positions */}
         <div className="glass-card rounded-2xl overflow-hidden">
-          <div className="p-5 border-b border-border/40">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-primary/20">
-                <PieChart className="h-5 w-5 text-primary" />
+          <div className="card-header-row">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="card-icon-tile">
+                <PieChart className="h-4 w-4" />
               </div>
-              <div>
-                <h3 className="font-semibold text-foreground">Open Positions</h3>
-                <p className="text-xs text-muted-foreground">{positions.length} active holdings</p>
+              <div className="min-w-0">
+                <h3 className="card-title">Open Positions</h3>
+                <p className="card-subtitle">{positions.length} active holdings</p>
               </div>
             </div>
           </div>
@@ -149,24 +150,24 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
                     <div className="flex items-center gap-3">
                       <div className={cn(
                         "w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold",
-                        position.unrealizedPL >= 0 ? "bg-success/20 text-success" : "bg-destructive/20 text-destructive"
+                        position.unrealizedPL >= 0 ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive"
                       )}>
                         {position.symbol.slice(0, 2)}
                       </div>
                       <div>
                         <span className="font-semibold text-foreground">{position.symbol}</span>
                         <p className="text-xs text-muted-foreground">
-                          {position.qty} shares @ ${position.avgPrice.toFixed(2)}
+                          {formatQuantity(position.qty)} shares @ {formatPrice(position.avgPrice)}
                         </p>
                       </div>
                     </div>
                     <div className="text-right">
                       <p className="font-mono font-semibold text-foreground">
-                        ${position.marketValue.toLocaleString()}
+                        {formatCurrency(position.marketValue)}
                       </p>
                       <div className={cn(
                         'flex items-center justify-end gap-1 text-sm font-medium',
-                        position.unrealizedPL >= 0 ? 'text-success' : 'text-destructive'
+                        changeColorClass(position.unrealizedPL)
                       )}>
                         {position.unrealizedPL >= 0 ? (
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -174,8 +175,7 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
                           <ArrowDownRight className="h-3.5 w-3.5" />
                         )}
                         <span>
-                          {position.unrealizedPL >= 0 ? '+' : ''}
-                          ${position.unrealizedPL.toFixed(2)}
+                          {formatSignedCurrency(position.unrealizedPL)}
                         </span>
                       </div>
                     </div>
@@ -196,7 +196,7 @@ export const PortfolioPanel = ({ portfolio, positions, onPositionClick }: Portfo
                       />
                     </div>
                     <span className="text-xs text-muted-foreground min-w-[50px] text-right">
-                      {totalPositionValue > 0 ? ((position.marketValue / totalPositionValue) * 100).toFixed(1) : 0}%
+                      {formatPercent(totalPositionValue > 0 ? (position.marketValue / totalPositionValue) * 100 : 0, { decimals: 1 })}
                     </span>
                   </div>
                 </button>

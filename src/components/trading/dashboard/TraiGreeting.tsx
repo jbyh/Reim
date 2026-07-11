@@ -3,6 +3,7 @@ import { Sparkles, ArrowRight, TrendingUp, AlertCircle, Calendar, Send, X } from
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Position, Portfolio } from '@/types/trading';
+import { formatSignedCurrency, formatCompactCurrency, formatPercent } from '@/lib/format';
 
 interface TraiGreetingProps {
   portfolio: Portfolio;
@@ -20,9 +21,9 @@ export const TraiGreeting = ({ portfolio, positions, onAskTrai, onNavigateToChat
 
     if (portfolio.dayPL !== 0) {
       if (portfolio.dayPL > 0) {
-        newInsights.push(`Up $${portfolio.dayPL.toFixed(2)} today (+${portfolio.dayPLPercent.toFixed(2)}%)`);
+        newInsights.push(`Up ${formatSignedCurrency(portfolio.dayPL)} today (${formatPercent(portfolio.dayPLPercent)})`);
       } else {
-        newInsights.push(`Down $${Math.abs(portfolio.dayPL).toFixed(2)} today (${portfolio.dayPLPercent.toFixed(2)}%)`);
+        newInsights.push(`Down ${formatSignedCurrency(portfolio.dayPL)} today (${formatPercent(portfolio.dayPLPercent)})`);
       }
     }
 
@@ -31,14 +32,14 @@ export const TraiGreeting = ({ portfolio, positions, onAskTrai, onNavigateToChat
     )[0];
     if (topMover) {
       if (topMover.unrealizedPLPercent > 0) {
-        newInsights.push(`${topMover.symbol} top gainer +${topMover.unrealizedPLPercent.toFixed(1)}%`);
+        newInsights.push(`${topMover.symbol} top gainer +${formatPercent(topMover.unrealizedPLPercent, { decimals: 1 })}`);
       } else {
-        newInsights.push(`${topMover.symbol} needs attention ${topMover.unrealizedPLPercent.toFixed(1)}%`);
+        newInsights.push(`${topMover.symbol} needs attention ${formatPercent(topMover.unrealizedPLPercent, { decimals: 1 })}`);
       }
     }
 
     if (portfolio.buyingPower > 0) {
-      newInsights.push(`$${(portfolio.buyingPower / 1000).toFixed(1)}k buying power`);
+      newInsights.push(`${formatCompactCurrency(portfolio.buyingPower)} buying power`);
     }
 
     setInsights(newInsights);
@@ -65,13 +66,15 @@ export const TraiGreeting = ({ portfolio, positions, onAskTrai, onNavigateToChat
   return (
     <div className="glass-card rounded-2xl overflow-hidden h-full flex flex-col">
       {/* Header */}
-      <div className="flex items-center gap-2 px-3 py-2.5 bg-gradient-to-r from-primary/10 to-transparent">
-        <div className="p-1.5 rounded-lg gradient-purple shrink-0">
-          <Sparkles className="h-3.5 w-3.5 text-white" />
-        </div>
-        <div className="min-w-0">
-          <h2 className="text-xs font-bold text-foreground truncate">Trai Insights</h2>
-          <p className="text-[10px] text-muted-foreground">AI-powered overview</p>
+      <div className="card-header-row bg-gradient-to-r from-primary/10 to-transparent">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="card-icon-tile gradient-purple text-white">
+            <Sparkles className="h-4 w-4" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="card-title">Trai Insights</h2>
+            <p className="card-subtitle">AI-powered overview</p>
+          </div>
         </div>
       </div>
 

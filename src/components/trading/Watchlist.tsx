@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { MiniChart } from './widgets/MiniChart';
 import { useState } from 'react';
 import { WatchlistSearch } from './WatchlistSearch';
+import { formatPrice, formatSignedPercent, changeColorClass } from '@/lib/format';
 
 interface WatchlistProps {
   stocks: Stock[];
@@ -32,15 +33,15 @@ export const Watchlist = ({ stocks, onAddSymbol, onRemoveSymbol }: WatchlistProp
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
-      <div className="p-3 md:p-4 border-b border-border/30">
+      <div className="p-3 md:p-4 border-b border-border/50">
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className="p-1.5 md:p-2 rounded-lg bg-primary/20">
-              <Eye className="h-4 w-4 text-primary" />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="card-icon-tile">
+              <Eye className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-sm md:text-base font-bold text-foreground">Watchlist</h2>
-              <p className="text-[10px] md:text-xs text-muted-foreground">{stocks.length} symbols</p>
+            <div className="min-w-0">
+              <h2 className="card-title">Watchlist</h2>
+              <p className="card-subtitle">{stocks.length} symbols</p>
             </div>
           </div>
         </div>
@@ -131,12 +132,12 @@ export const Watchlist = ({ stocks, onAddSymbol, onRemoveSymbol }: WatchlistProp
                   
                   <div className="text-right min-w-[70px] md:min-w-[85px]">
                     <p className="font-mono font-bold text-sm md:text-base">
-                      ${stock.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {formatPrice(stock.price)}
                     </p>
                     <div
                       className={cn(
                         'flex items-center justify-end gap-0.5 text-xs font-semibold',
-                        isPositive ? 'text-success' : 'text-destructive'
+                        changeColorClass(stock.changePercent)
                       )}
                     >
                       {isPositive ? (
@@ -145,8 +146,7 @@ export const Watchlist = ({ stocks, onAddSymbol, onRemoveSymbol }: WatchlistProp
                         <TrendingDown className="h-3 w-3" />
                       )}
                       <span>
-                        {isPositive ? '+' : ''}
-                        {stock.changePercent.toFixed(2)}%
+                        {formatSignedPercent(stock.changePercent)}
                       </span>
                     </div>
                   </div>

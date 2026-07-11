@@ -62,19 +62,19 @@ export const MarketCountdown = ({ onGoToFloor }: MarketCountdownProps) => {
   return (
     <div className="glass-card rounded-2xl overflow-hidden h-full flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between p-3">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="card-header-row">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div className={cn(
-            "p-1.5 rounded-lg shrink-0",
-            isMarketOpen ? "bg-success/20" : "bg-warning/20"
+            "card-icon-tile",
+            isMarketOpen ? "bg-success/15 text-success" : "bg-warning/15 text-warning"
           )}>
-            <Clock className={cn("h-3.5 w-3.5", isMarketOpen ? "text-success" : "text-warning")} />
+            <Clock className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-foreground truncate">
+            <p className="card-title">
               {isMarketOpen ? 'Market Open' : 'Market Closed'}
             </p>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="card-subtitle">
               {isMarketOpen ? 'Closes in' : 'Opens in'}
             </p>
           </div>

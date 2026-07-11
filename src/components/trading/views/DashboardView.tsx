@@ -6,6 +6,7 @@ import { TopMovers } from '@/components/trading/dashboard/TopMovers';
 import { PendingOrders } from '@/components/trading/dashboard/PendingOrders';
 import { PieChart } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { formatCurrency, formatSignedPercent, changeColorClass, getChangeTone, formatQuantity } from '@/lib/format';
 
 type TabType = 'dashboard' | 'watchlist' | 'portfolio' | 'options' | 'history' | 'chat' | 'floor';
 
@@ -57,14 +58,14 @@ export const DashboardView = ({
           {/* ── Positions ── spans full width on md, 2 cols on lg */}
           <div className="md:col-span-2 lg:col-span-2">
             <div className="glass-card rounded-2xl overflow-hidden h-full">
-              <div className="p-3 sm:p-3.5 border-b border-border/40 flex items-center justify-between">
+              <div className="card-header-row">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-primary/20 shrink-0">
-                    <PieChart className="h-4 w-4 text-primary" />
+                  <div className="card-icon-tile">
+                    <PieChart className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-semibold text-sm text-foreground">Positions</h3>
-                    <p className="text-[10px] text-muted-foreground">{positions.length} active</p>
+                    <h3 className="card-title">Positions</h3>
+                    <p className="card-subtitle">{positions.length} active</p>
                   </div>
                 </div>
                 <button
@@ -92,22 +93,21 @@ export const DashboardView = ({
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className={cn(
                           "w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0",
-                          pos.unrealizedPL >= 0 ? "bg-success/20 text-success" : "bg-destructive/20 text-destructive"
+                          getChangeTone(pos.unrealizedPL) === 'positive' ? "bg-success/15 text-success"
+                            : getChangeTone(pos.unrealizedPL) === 'negative' ? "bg-destructive/15 text-destructive"
+                            : "bg-muted/50 text-muted-foreground"
                         )}>
                           {pos.symbol.slice(0, 2)}
                         </div>
                         <div className="min-w-0">
                           <p className="font-semibold text-sm text-foreground truncate">{pos.symbol}</p>
-                          <p className="text-[10px] text-muted-foreground">{pos.qty} shares</p>
+                          <p className="text-[10px] text-muted-foreground">{formatQuantity(pos.qty)} shares</p>
                         </div>
                       </div>
                       <div className="text-right shrink-0 ml-2">
-                        <p className="font-mono text-xs font-semibold text-foreground">${pos.marketValue.toLocaleString()}</p>
-                        <p className={cn(
-                          "text-[10px] font-medium",
-                          pos.unrealizedPL >= 0 ? "text-success" : "text-destructive"
-                        )}>
-                          {pos.unrealizedPL >= 0 ? '+' : ''}{pos.unrealizedPLPercent.toFixed(2)}%
+                        <p className="font-mono text-xs font-semibold text-foreground">{formatCurrency(pos.marketValue)}</p>
+                        <p className={cn("text-[10px] font-medium", changeColorClass(pos.unrealizedPL))}>
+                          {formatSignedPercent(pos.unrealizedPLPercent)}
                         </p>
                       </div>
                     </button>
